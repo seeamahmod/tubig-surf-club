@@ -35,7 +35,7 @@ export function StayPage() {
             {rooms.map((r) => (
               <li key={r.slug} id={r.slug} className="grid overflow-hidden rounded-photo bg-white sm:grid-cols-[2fr_3fr]">
                 <div className="relative bg-mist max-sm:aspect-[4/3]">
-                  <Photo name={r.photo} alt={r.alt} sizes="(width >= 1024px) 260px, (width >= 640px) 40vw, 92vw" className={r.slug === "sea" ? "object-[100%_50%]" : "object-[50%_75%]"} />
+                  <Photo name={r.photo} alt={r.alt} sizes="(width >= 1024px) 260px, (width >= 640px) 40vw, 92vw" className={r.slug === "sea" ? "object-[100%_50%] sm:object-[70%_50%]" : "object-[50%_75%]"} />
                 </div>
                 <div className="flex flex-col gap-4 p-6 lg:p-7">
                   <div className="flex flex-col gap-2">
