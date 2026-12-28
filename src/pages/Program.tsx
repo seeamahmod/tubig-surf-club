@@ -11,7 +11,7 @@ import { money } from "../lib/currency";
 import { NotFound } from "./NotFound";
 
 /** Tall photos are framed from the top, so every head stays whole. */
-const frame: Record<string, string> = { "reef-progression": "object-[50%_25%]", "cloud-9-barrel-clinic": "object-[50%_40%]", "learn-to-surf": "object-[60%_50%]", "surf-and-stay": "object-[50%_60%]" };
+const frame: Record<string, string> = { "reef-progression": "object-[50%_25%]", "cloud-9-barrel-clinic": "object-[50%_40%]", "learn-to-surf": "object-[60%_50%]", "surf-and-stay": "object-[50%_60%]", "longboard-days": "object-[50%_42%]" };
 
 export function ProgramPage() {
   const program = programBySlug(useParams().slug);

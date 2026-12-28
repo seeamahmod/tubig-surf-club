@@ -72,7 +72,7 @@ export function BreakPage() {
           <div>
             <h2 className="t-h2-sm mb-6">How we take you</h2>
             <p className="t-lead text-slate">{b.howWeGo}</p>
-            <ul className="mt-6 flex flex-wrap gap-2">
+            <ul className="mt-6 flex flex-wrap gap-2 empty:hidden">
               {taught.map((p) => (
                 <li key={p.slug}>
                   <Link to={programPath(p)} className="flex min-h-11 items-center rounded-full border border-line px-5 font-medium transition-colors duration-300 hover:border-teal hover:text-teal">
@@ -136,7 +136,7 @@ function TideWindow({ surfBreak: b }: { surfBreak: SurfBreak }) {
         ))}
       </svg>
       <figcaption className="mt-4 text-slate">
-        <span className="font-medium text-navy">{b.tide}</span> The light band is the water we look for on a sample day: {low.toFixed(1)} to {high.toFixed(1)} m on the tide table.
+        <span className="font-medium text-navy">{b.tide.replace(/\.?$/, ".")}</span> The light band is the water we look for on a sample day: {low.toFixed(1)} to {high.toFixed(1)} m on the tide table.
       </figcaption>
     </figure>
   );

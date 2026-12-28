@@ -43,8 +43,7 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
 /* Scroll effects set in the markup. The names follow the hints on the Figma layers.
  *
  *  data-drift="0.7"   the element moves at this share of the scroll speed (hero skyline)
- *  data-parallax      photo drifts a little inside its frame; only for photos with room above every head
- *  data-scale         photo settles from slightly zoomed in to its real size, held at its top edge
+ *  data-scale         photo settles from slightly zoomed in to its real size, held at its top edge so no head is cut
  *  data-reveal        fades and rises once
  *  data-stagger       the same for each child, one after another
  *  data-count         number counts up once
@@ -55,13 +54,6 @@ const each = (root: HTMLElement, name: string, run: (el: HTMLElement) => void) =
 function setup(root: HTMLElement) {
   each(root, "data-drift", (el) => {
     gsap.to(el, { y: (1 - Number(el.dataset.drift)) * 110, ease: "none", scrollTrigger: { trigger: el.parentElement, start: "top 45%", end: "bottom top", scrub: true } });
-  });
-  each(root, "data-parallax", (frame) => {
-    gsap.fromTo(
-      frame.querySelectorAll("img"),
-      { yPercent: -4, scale: 1.08 },
-      { yPercent: 4, scale: 1.08, ease: "none", scrollTrigger: { trigger: frame, start: "top bottom", end: "bottom top", scrub: true } },
-    );
   });
   each(root, "data-scale", (frame) => {
     gsap.fromTo(

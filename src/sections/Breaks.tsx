@@ -66,7 +66,7 @@ export function Breaks() {
               <Photo name={current.photo} alt={current.alt} sizes="(width >= 1024px) 760px, 92vw" className={index ? current.crop : ""} />
             </div>
             <div className="absolute inset-x-4 bottom-4 flex flex-col-reverse items-start gap-4 sm:inset-x-6 sm:bottom-6 sm:flex-row sm:items-end sm:justify-between">
-              <div aria-live="polite" className="relative flex max-w-[348px] flex-col items-start gap-2 rounded-[20px] bg-white px-6 py-5">
+              <div aria-live="polite" className="relative flex min-w-0 max-w-[348px] flex-col items-start gap-2 rounded-[20px] bg-white px-6 py-5">
                 <Chip tone="coral">
                   {current.level} · {current.kind}
                 </Chip>
@@ -77,7 +77,7 @@ export function Breaks() {
                 </h3>
                 <p className="t-small min-h-[42px] text-slate leading-[1.5]">{current.card}</p>
               </div>
-              <div className="flex items-center gap-2 rounded-full bg-white/86 p-1.5 pl-4 backdrop-blur-[20px]">
+              <div className="flex shrink-0 items-center gap-2 rounded-full bg-white/86 p-1.5 pl-4 backdrop-blur-[20px]">
                 <span className="t-small mr-1 font-medium tabular-nums">
                   {index + 1} / {breaks.length}
                 </span>
@@ -94,7 +94,7 @@ export function Breaks() {
           </article>
 
           <div className="flex flex-col gap-5">
-            <Link to={breakPath(jacking)} data-parallax className={`relative block aspect-[540/260] overflow-hidden rounded-photo bg-mist lg:aspect-auto lg:h-[260px] ${fade(jacking)}`}>
+            <Link to={breakPath(jacking)} data-scale className={`relative block aspect-[540/260] overflow-hidden rounded-photo bg-mist lg:aspect-auto lg:h-[260px] ${fade(jacking)}`}>
               <Photo name={jacking.photo} alt={jacking.alt} sizes="(width >= 1024px) 540px, 92vw" />
               <Chip tone="white" className="absolute top-5 left-5">
                 {jacking.level} · {jacking.name}

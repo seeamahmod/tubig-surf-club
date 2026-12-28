@@ -108,7 +108,7 @@ export function Hero() {
 
       <div className="wrap flex flex-col justify-between gap-7 lg:flex-row lg:items-center">
         <p className="t-lead max-w-[520px] text-slate">Surf lessons and surf trips in Siargao, Philippines. Reef breaks for every level, taught by island coaches.</p>
-        <div className="flex flex-wrap gap-3">
+        <div className="flex flex-wrap gap-3 lg:shrink-0">
           <ButtonLink to="/book" tone="coral">
             Book a lesson
           </ButtonLink>

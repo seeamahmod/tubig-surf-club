@@ -58,7 +58,7 @@ export function Footer() {
             <Link to="/terms" className="hover:text-navy max-lg:py-2">Terms</Link>
           </li>
         </ul>
-        <button type="button" onClick={toTop} className="group flex items-center gap-2.5 font-medium text-navy max-lg:min-h-11">
+        <button type="button" onClick={toTop} className="group flex items-center gap-2.5 font-medium whitespace-nowrap text-navy max-lg:min-h-11">
           Back to top
           <ArrowUpIcon size={14} strokeWidth={1.9} className="transition-transform duration-500 ease-out-soft group-hover:-translate-y-1" />
         </button>
