@@ -1,0 +1,11 @@
+import { Icon, type IconProps } from "./Icon";
+
+export const MusicIcon = (props: IconProps) => (
+  <Icon {...props}>
+    <line x1="5.75" y1="7.25" x2="5.75" y2="13.75" />
+    <line x1="14.75" y1="5.75" x2="14.75" y2="12.25" />
+    <path d="M6.586,3.361l7-1.167c.61-.102,1.164,.368,1.164,.986v2.57l-9,1.5v-2.903c0-.489,.353-.906,.836-.986Z" />
+    <circle cx="3.75" cy="13.75" r="2" />
+    <circle cx="12.75" cy="12.25" r="2" />
+  </Icon>
+);

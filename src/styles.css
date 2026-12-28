@@ -1,0 +1,119 @@
+@import "@fontsource-variable/inter/wght.css";
+@import "lenis/dist/lenis.css";
+@import "tailwindcss";
+
+@theme {
+  /* 1366 = first desktop breakpoint, where the 1320 container sits with 23px margins */
+  --breakpoint-desk: 85.375rem;
+
+  --color-navy: #0a2238;
+  --color-teal: #0b7c8c;
+  --color-coral: #ff7a45;
+  --color-foam: #f4f9fa;
+  --color-aqua: #d4f0f2;
+  --color-lagoon: #bde6ea;
+  --color-mist: #bfdde2;
+  --color-line: #dce8ec;
+  --color-slate: #5a6b7a;
+  --color-pebble: #a3afb8;
+  --color-shell: #ffe6da;
+  --color-online: #22b07d;
+  /* Coral dark enough for small error text on white and foam */
+  --color-rust: #b03a0c;
+
+  --font-sans: "Inter Variable", "Arial", sans-serif;
+
+  --radius-tile: 14px;
+  --radius-card: 24px;
+  --radius-photo: 28px;
+  --radius-panel: 32px;
+
+  --shadow-mock: 0 16px 40px rgb(5 33 56 / 0.18);
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; scroll-padding-top: 110px; }
+  body { overflow-x: clip; background: var(--color-foam); color: var(--color-navy); font-family: var(--font-sans); font-size: 16px; line-height: 1.5; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--color-navy); outline-offset: 3px; }
+  .on-dark :focus-visible { outline-color: #fff; }
+  input:-webkit-autofill, select:-webkit-autofill, textarea:-webkit-autofill { -webkit-text-fill-color: var(--color-navy); box-shadow: 0 0 0 100px #fff inset; }
+}
+
+/* Type scale from the design, fluid below the desktop layout. */
+@utility t-page { font-weight: 500; font-size: clamp(2.75rem, 1.4rem + 5.4vw, 6rem); line-height: 1.02; letter-spacing: -0.055em; }
+@utility t-h2 { font-weight: 500; font-size: clamp(2.25rem, 1.55rem + 2.95vw, 4rem); line-height: 1.12; letter-spacing: -0.04em; }
+@utility t-h2-sm { font-weight: 500; font-size: clamp(2.125rem, 1.6rem + 2.2vw, 3.5rem); line-height: 1.12; letter-spacing: -0.04em; }
+@utility t-statement { font-weight: 500; font-size: clamp(1.75rem, 1.35rem + 1.75vw, 3rem); line-height: 1.25; letter-spacing: -0.032em; }
+@utility t-quote { font-weight: 500; font-size: clamp(1.625rem, 1.3rem + 1.55vw, 2.75rem); line-height: 1.25; letter-spacing: -0.032em; }
+@utility t-row { font-weight: 500; font-size: clamp(1.5rem, 1.2rem + 1.35vw, 2.5rem); line-height: 1.125; letter-spacing: -0.034em; }
+@utility t-number { font-weight: 600; font-size: 32px; line-height: 1.12; letter-spacing: -0.03em; }
+@utility t-h4 { font-weight: 600; font-size: 24px; line-height: 1.24; letter-spacing: -0.03em; }
+@utility t-h5 { font-weight: 600; font-size: 18px; line-height: 1.2; letter-spacing: -0.01em; }
+@utility t-lead { font-size: 18px; line-height: 1.5; letter-spacing: -0.01em; }
+@utility t-small { font-size: 14px; line-height: 1.4; }
+@utility t-tiny { font-size: 12px; line-height: 1.4; }
+
+/* Content container: 1320px from 1366 up, fluid padding below. */
+@utility wrap {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: 20px;
+  @media (width >= 768px) { padding-inline: 32px; }
+  @media (width >= 1024px) { padding-inline: 40px; }
+  @media (width >= 1366px) { padding-inline: 0; }
+}
+
+/* 120px desktop rhythm, scaled down for tablet and mobile. */
+@utility section-y {
+  padding-block: 72px;
+  @media (width >= 768px) { padding-block: 96px; }
+  @media (width >= 1024px) { padding-block: 120px; }
+}
+
+/* Rows that swipe sideways on small screens. Bleeds to both screen edges, a normal row from `lg` up. */
+@utility swipe {
+  display: flex;
+  margin-inline: -20px;
+  padding-inline: 20px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: 20px;
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+  @media (width >= 768px) { margin-inline: -32px; padding-inline: 32px; scroll-padding-inline: 32px; }
+  @media (width >= 1024px) { margin-inline: 0; padding-inline: 0; overflow: visible; }
+}
+
+/* Student photo strip. Three equal sets, so one third is a seamless loop on screens up to 2560px and beyond. */
+@keyframes strip { to { transform: translateX(-33.3333%); } }
+.strip { scrollbar-width: none; }
+.strip::-webkit-scrollbar { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .strip-track { animation: strip 70s linear infinite; }
+  .strip:hover .strip-track, .strip:focus-visible .strip-track, .strip:active .strip-track { animation-play-state: paused; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .strip { overflow-x: auto; }
+  .strip-copy { display: none; }
+}
+
+/* Water across the footer wordmark. Both layers are twice as wide as the screen and slide by one half. */
+@keyframes lap { to { transform: translateX(-50%); } }
+@keyframes swell { 50% { transform: translateY(14px); } }
+.lap { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .lap { display: block; animation: swell 9s ease-in-out infinite; }
+  .lap > * { animation: lap 26s linear infinite; }
+  .lap > * + * { animation-duration: 17s; animation-direction: reverse; }
+}
+
+@keyframes menu-in { from { opacity: 0; transform: translateY(-12px); } }
+@keyframes break-in { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
