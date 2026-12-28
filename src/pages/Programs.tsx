@@ -42,7 +42,7 @@ export function ProgramsPage() {
                     name={p.photo}
                     alt={p.alt}
                     sizes="(width >= 1024px) 280px, (width >= 768px) 220px, 104px"
-                    className={`transition-transform duration-700 ease-out-soft group-hover:scale-104 ${{ "wahine-week": "object-[50%_8%]", "grom-mornings": "object-top", "longboard-days": "object-[50%_25%]", "cloud-9-barrel-clinic": "object-[50%_45%]", "reef-progression": "object-[50%_20%]", "single-lesson": "object-[50%_30%]", "dawn-boat-trip": "object-[50%_10%]" }[p.slug] ?? ""}`}
+                    className={`transition-transform duration-700 ease-out-soft group-hover:scale-104 ${{ "wahine-week": "object-[50%_8%]", "grom-mornings": "object-top", "longboard-days": "object-[50%_55%]", "cloud-9-barrel-clinic": "object-[50%_45%]", "reef-progression": "object-[50%_20%]", "single-lesson": "object-[50%_30%]", "dawn-boat-trip": "object-[50%_10%]" }[p.slug] ?? ""}`}
                   />
                 </div>
                 <div className="flex min-w-0 flex-col items-start gap-3">

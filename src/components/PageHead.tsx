@@ -13,16 +13,20 @@ export const Crumb = ({ to, children }: { to: string; children: string }) => (
   </nav>
 );
 
-type Props = { label: string; title: ReactNode; lead?: ReactNode; children?: ReactNode; className?: string };
+type TextProps = { label: string; title: string; lead?: string };
+
+export const HeadText = ({ label, title, lead }: TextProps) => (
+  <div className="flex max-w-[900px] flex-col gap-6">
+    <Eyebrow>{label}</Eyebrow>
+    <h1 className="t-page">{title}</h1>
+    {lead && <p className="t-lead max-w-[600px] text-slate">{lead}</p>}
+  </div>
+);
 
 /** Opening of an inner page: label, one h1, a paragraph, and an optional right side. */
-export const PageHead = ({ label, title, lead, children, className = "" }: Props) => (
-  <div className={`wrap flex flex-col justify-between gap-8 pt-10 lg:flex-row lg:items-end lg:pt-14 ${className}`}>
-    <div className="flex max-w-[900px] flex-col gap-6">
-      <Eyebrow>{label}</Eyebrow>
-      <h1 className="t-page">{title}</h1>
-      {lead && <p className="t-lead max-w-[600px] text-slate">{lead}</p>}
-    </div>
+export const PageHead = ({ children, ...text }: TextProps & { children?: ReactNode }) => (
+  <div className="wrap flex flex-col justify-between gap-8 pt-10 lg:flex-row lg:items-end lg:pt-14">
+    <HeadText {...text} />
     {children}
   </div>
 );

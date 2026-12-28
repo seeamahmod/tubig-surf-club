@@ -92,7 +92,7 @@ export function Hero() {
           {skyline.map((p) => (
             <li key={p.photo} data-drift={p.drift} className={`w-[56vw] max-w-[260px] shrink-0 snap-start lg:w-auto lg:max-w-none lg:flex-1 ${p.order}`}>
               <div data-swell className={`relative overflow-hidden rounded-photo bg-mist ${p.size}`}>
-                <Photo name={p.photo} alt={p.alt} sizes="(width >= 1024px) 380px, 60vw" priority={p.session} />
+                <Photo name={p.photo} alt={p.alt} sizes="(width >= 1024px) 380px, 60vw" priority={p.session} eager />
                 {p.session && (
                   <Link to="/book?program=single-lesson" className="absolute bottom-3 left-3 flex flex-col items-start gap-1.5 rounded-[18px] bg-white/86 px-4 py-3.5 backdrop-blur-[20px] transition-colors duration-300 hover:bg-white lg:max-desk:left-2">
                     <span className="t-tiny font-medium text-slate">Next session · 06:30</span>

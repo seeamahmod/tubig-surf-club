@@ -15,7 +15,7 @@ export function JournalPage() {
       <PageHead label="Journal" title="Notes from the pier.">
         <div role="group" aria-label="Topic" className="flex flex-wrap gap-1 self-start rounded-photo bg-white p-1.5 lg:self-end">
           {topics.map((t) => (
-            <button key={t} type="button" aria-pressed={topic === t} onClick={() => setTopic(t)} className={`t-small h-11 rounded-full px-4 font-medium transition-colors duration-300 ${topic === t ? "bg-aqua text-teal" : "hover:bg-foam"}`}>
+            <button key={t} type="button" aria-pressed={topic === t} onClick={() => setTopic(t)} className={`t-small h-11 rounded-full px-3 font-medium sm:px-4 transition-colors duration-300 ${topic === t ? "bg-aqua text-teal" : "hover:bg-foam"}`}>
               {t}
             </button>
           ))}
@@ -41,7 +41,7 @@ export function JournalPage() {
           </article>
           <ul className="mt-14 border-b border-navy/10">
             {rest.map((a) => (
-              <li key={a.slug} className="group relative grid grid-cols-[1fr_96px] items-center gap-x-6 gap-y-2 border-t border-navy/10 py-6 md:grid-cols-[180px_1fr_180px] md:gap-x-10">
+              <li key={a.slug} className="group relative grid grid-cols-[1fr_96px] items-center gap-x-6 gap-y-2 border-t border-navy/10 py-6 md:grid-cols-[180px_1fr_150px] md:gap-x-10">
                 <p className="t-small text-slate max-md:col-span-2">
                   {a.topic}
                   <span className="md:hidden"> · </span>
@@ -56,8 +56,8 @@ export function JournalPage() {
                   </h2>
                   <p className="max-w-[640px] text-slate max-md:hidden">{a.lead}</p>
                 </div>
-                <div className="relative aspect-square overflow-hidden rounded-tile bg-mist md:aspect-[4/3] md:rounded-card">
-                  <Photo name={a.photo} alt={a.alt} sizes="180px" className={`transition-transform duration-700 ease-out-soft group-hover:scale-104 ${a.photo === "hero-boards" ? "object-[50%_40%]" : a.photo === "board-row" ? "object-[50%_85%]" : ""}`} />
+                <div className="relative aspect-square overflow-hidden rounded-tile bg-mist md:rounded-card">
+                  <Photo name={a.photo} alt={a.alt} sizes="180px" className={`transition-transform duration-700 ease-out-soft group-hover:scale-104 ${a.photo === "hero-boards" ? "object-[50%_55%]" : a.photo === "board-row" ? "object-[50%_100%]" : ""}`} />
                 </div>
               </li>
             ))}

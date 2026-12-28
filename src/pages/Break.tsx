@@ -31,7 +31,7 @@ export function BreakPage() {
           </p>
         </div>
         <div className="relative aspect-[4/3] overflow-hidden rounded-photo bg-mist md:aspect-[2/1] lg:aspect-[1320/620]">
-          <Photo name={b.photo} alt={b.alt} sizes="(width >= 1366px) 1320px, 94vw" priority className={{ pacifico: "object-[50%_72%]", cemetery: "object-[50%_45%]", quiksilver: "object-[50%_28%]", "jacking-horse": "object-[50%_35%]", "cloud-9": "object-[50%_45%]" }[b.slug] ?? ""} />
+          <Photo name={b.photo} alt={b.alt} sizes="(width >= 1366px) 1320px, 94vw" priority className={b.crop} />
         </div>
         <dl className="grid grid-cols-2 gap-x-6 gap-y-6 pt-2 lg:grid-cols-4">
           {facts.map(([term, value]) => (
@@ -96,7 +96,7 @@ export function BreakPage() {
               <li key={n.slug}>
                 <Link to={breakPath(n)} className="group flex flex-col gap-4">
                   <span className="relative block aspect-[4/3] overflow-hidden rounded-photo bg-mist">
-                    <Photo name={n.photo} alt={n.alt} sizes="(width >= 768px) 420px, 92vw" className="transition-transform duration-700 ease-out-soft group-hover:scale-104" />
+                    <Photo name={n.photo} alt={n.alt} sizes="(width >= 768px) 420px, 92vw" className={`transition-transform duration-700 ease-out-soft group-hover:scale-104 ${n.crop}`} />
                   </span>
                   <span className="flex items-center justify-between gap-4">
                     <span className="t-h4 transition-colors duration-300 group-hover:text-teal">{n.name}</span>
@@ -128,7 +128,7 @@ function TideWindow({ surfBreak: b }: { surfBreak: SurfBreak }) {
       <svg viewBox={`0 -12 ${W} ${H + 40}`} role="img" aria-label={`Sample tide curve. ${b.name} works between ${low.toFixed(1)} and ${high.toFixed(1)} metres of water.`} className="mt-6 block w-full" fill="none">
         <rect x="0" y={top} width={W} height={tideY(low, H) - top} rx="10" className="fill-aqua" />
         <path d={tidePath(300, 1140, W, H)} className="stroke-teal" strokeWidth="2.5" strokeLinecap="round" />
-        {first !== undefined && <circle cx={((first - 300) / 840) * W} cy={tideY(heightAt(first), H)} r="6" className="fill-coral" />}
+        {first !== undefined && first > 300 && <circle cx={((first - 300) / 840) * W} cy={tideY(heightAt(first), H)} r="6" className="fill-coral" />}
         {["05:00", "12:00", "19:00"].map((t, i) => (
           <text key={t} x={(W * i) / 2} y={H + 24} textAnchor={["start", "middle", "end"][i] as "start"} className="fill-slate text-[14px]">
             {t}

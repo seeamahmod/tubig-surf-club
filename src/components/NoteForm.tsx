@@ -21,12 +21,9 @@ export function NoteForm() {
   return (
     <form noValidate onSubmit={submit} className="relative">
       <div className="flex flex-col gap-2 sm:h-16 sm:flex-row sm:rounded-full sm:bg-white sm:p-1.5 sm:pl-6">
-        <label htmlFor={id} className="sr-only">
-          Your email address
-        </label>
         <input
           ref={input}
-          id={id}
+          aria-label="Your email address"
           type="email"
           autoComplete="email"
           placeholder="Your email address"

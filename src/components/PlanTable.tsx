@@ -45,7 +45,7 @@ export function PlanTable() {
         <table className="w-full table-fixed border-collapse text-left">
           <caption className="sr-only">What each plan includes</caption>
           <colgroup>
-            <col className="w-1/2 md:w-[24.54%]" />
+            <col className="w-[42%] md:w-[24.54%]" />
             {plans.map((p, i) => (
               <col key={p.slug} className={`${col(i)} ${i < 2 ? "md:w-[24.54%]" : ""}`} />
             ))}

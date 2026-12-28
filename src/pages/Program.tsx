@@ -2,6 +2,7 @@ import { Link, useParams } from "react-router-dom";
 import { Crumb } from "../components/PageHead";
 import { Photo } from "../components/Photo";
 import { ButtonLink, Checklist, Chip, ConceptNote } from "../components/ui";
+import { photo } from "../data/photos";
 import { breakBySlug, breakPath } from "../data/breaks";
 import { coachBySlug } from "../data/coaches";
 import { DEPOSIT } from "../data/pricing";
@@ -10,16 +11,19 @@ import { money } from "../lib/currency";
 import { NotFound } from "./NotFound";
 
 /** Tall photos are framed from the top, so every head stays whole. */
-const frame: Record<string, string> = { "reef-progression": "object-[50%_25%]", "cloud-9-barrel-clinic": "object-[50%_40%]", "learn-to-surf": "object-[35%_50%]", "surf-and-stay": "object-[50%_60%]" };
+const frame: Record<string, string> = { "reef-progression": "object-[50%_25%]", "cloud-9-barrel-clinic": "object-[50%_40%]", "learn-to-surf": "object-[60%_50%]", "surf-and-stay": "object-[50%_60%]" };
 
 export function ProgramPage() {
   const program = programBySlug(useParams().slug);
   if (!program) return <NotFound />;
   const coach = coachBySlug(program.coach);
+  // A wide photo keeps its shape, a tall one stands beside the text.
+  const { width, height } = photo(program.photo);
+  const wide = width > height;
   const next = programs[(programs.indexOf(program) + 1) % programs.length];
   return (
     <article>
-      <div className="wrap grid gap-8 pt-6 pb-18 md:pb-24 lg:grid-cols-[1fr_520px] lg:gap-20 lg:pt-8 lg:pb-30">
+      <div className={`wrap grid gap-8 pt-6 pb-18 md:pb-24 lg:gap-14 lg:pt-8 lg:pb-30 desk:gap-20 ${wide ? "lg:grid-cols-[1fr_460px] desk:grid-cols-[1fr_680px]" : "lg:grid-cols-[1fr_400px] desk:grid-cols-[1fr_520px]"}`}>
         <div className="flex flex-col gap-6 lg:py-6">
           <Crumb to="/programs">All programs</Crumb>
           <p className="flex flex-wrap gap-2 lg:mt-10">
@@ -40,8 +44,8 @@ export function ProgramPage() {
           </div>
           <p className="t-small text-slate">{money(DEPOSIT)} deposit per person, the rest on the island. Concept website: no real booking is made.</p>
         </div>
-        <div className="relative aspect-[4/5] overflow-hidden rounded-photo bg-mist max-lg:order-first md:max-lg:aspect-[4/3] lg:aspect-auto lg:min-h-[640px]">
-          <Photo name={program.photo} alt={program.alt} sizes="(width >= 1024px) 520px, 92vw" priority className={frame[program.slug] ?? "object-[50%_15%]"} />
+        <div className={`relative aspect-[4/3] overflow-hidden rounded-photo bg-mist max-lg:order-first ${wide ? "lg:self-center" : "lg:aspect-auto lg:min-h-[640px]"}`}>
+          <Photo name={program.photo} alt={program.alt} sizes="(width >= 1024px) 680px, 92vw" priority className={frame[program.slug] ?? "object-[50%_15%]"} />
         </div>
       </div>
 

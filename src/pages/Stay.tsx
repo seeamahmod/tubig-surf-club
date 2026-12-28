@@ -1,5 +1,5 @@
 import { CurrencyToggle } from "../components/PlanTable";
-import { PageHead } from "../components/PageHead";
+import { HeadText } from "../components/PageHead";
 import { Photo, WholePhoto } from "../components/Photo";
 import { ButtonLink, Checklist, Chip, ConceptNote } from "../components/ui";
 import { rooms } from "../data/rooms";
@@ -18,7 +18,7 @@ export function StayPage() {
   return (
     <>
       <div className="wrap grid gap-10 pt-10 lg:grid-cols-[1fr_700px] lg:items-end lg:gap-16 lg:pt-14">
-        <PageHead label="Stay" title="A surf house a few steps from the pier." lead="Nine rooms of four kinds, one long porch, and a garden full of drying rash guards." className="px-0! pt-0! lg:pt-0!" />
+        <HeadText label="Stay" title="A surf house a few steps from the pier." lead="Nine rooms of four kinds, one long porch, and a garden full of drying rash guards." />
         <WholePhoto name="house-porch" alt="Wooden porch with chairs and plants, open to a white beach" sizes="(width >= 1024px) 700px, 92vw" priority />
       </div>
 
@@ -34,8 +34,8 @@ export function StayPage() {
           <ul className="grid gap-5 lg:grid-cols-2">
             {rooms.map((r) => (
               <li key={r.slug} id={r.slug} className="grid overflow-hidden rounded-photo bg-white sm:grid-cols-[2fr_3fr]">
-                <div className="relative min-h-[280px] bg-mist max-sm:aspect-[4/3]">
-                  <Photo name={r.photo} alt={r.alt} sizes="(width >= 1024px) 260px, (width >= 640px) 40vw, 92vw" className={r.slug === "sea" ? "object-[85%_50%]" : "object-[50%_75%]"} />
+                <div className="relative bg-mist max-sm:aspect-[4/3]">
+                  <Photo name={r.photo} alt={r.alt} sizes="(width >= 1024px) 260px, (width >= 640px) 40vw, 92vw" className={r.slug === "sea" ? "object-[100%_50%]" : "object-[50%_75%]"} />
                 </div>
                 <div className="flex flex-col gap-4 p-6 lg:p-7">
                   <div className="flex flex-col gap-2">

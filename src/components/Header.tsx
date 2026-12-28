@@ -34,6 +34,7 @@ export function Header() {
     <>
       <header
         data-section="01"
+        data-hidden={hidden || undefined}
         className={`fixed inset-x-0 top-0 z-40 bg-foam transition-[transform,box-shadow] duration-500 ease-out-soft ${hidden ? "-translate-y-full focus-within:translate-y-0" : ""} ${raised ? "shadow-[0_1px_0_var(--color-line)]" : ""}`}
       >
         <div className={`wrap grid grid-cols-[1fr_auto] items-center transition-[padding] duration-500 ease-out-soft lg:grid-cols-[1fr_auto_1fr] ${raised ? "py-3" : "py-4 lg:py-6"}`}>
@@ -55,7 +56,7 @@ export function Header() {
               ))}
             </ul>
           </nav>
-          <ButtonLink to="/book" className="hidden justify-self-end lg:inline-flex">
+          <ButtonLink to="/book" className="justify-self-end max-lg:hidden">
             Join a session
           </ButtonLink>
           <button type="button" aria-label="Open menu" aria-expanded={open} onClick={() => setOpen(true)} className="grid size-12 place-items-center rounded-full bg-navy text-white lg:hidden">

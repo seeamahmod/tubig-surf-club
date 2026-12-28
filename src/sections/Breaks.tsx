@@ -63,7 +63,7 @@ export function Breaks() {
         <div className="grid gap-5 lg:grid-cols-[760fr_540fr]">
           <article className="relative aspect-[4/5] overflow-hidden rounded-photo bg-mist sm:aspect-[760/600] lg:aspect-auto lg:h-[600px]">
             <div key={current.slug} data-scale={touched ? undefined : ""} className={`absolute inset-0 ${touched ? "animate-[break-in_.7s_ease-out]" : ""}`}>
-              <Photo name={current.photo} alt={current.alt} sizes="(width >= 1024px) 760px, 92vw" />
+              <Photo name={current.photo} alt={current.alt} sizes="(width >= 1024px) 760px, 92vw" className={index ? current.crop : ""} />
             </div>
             <div className="absolute inset-x-4 bottom-4 flex flex-col-reverse items-start gap-4 sm:inset-x-6 sm:bottom-6 sm:flex-row sm:items-end sm:justify-between">
               <div aria-live="polite" className="relative flex max-w-[348px] flex-col items-start gap-2 rounded-[20px] bg-white px-6 py-5">

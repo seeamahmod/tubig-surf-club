@@ -11,7 +11,7 @@ import { checkName, clean, focusFirstError, type Errors } from "../lib/validate"
 
 const gifts = ["single-lesson", "learn-to-surf", "wahine-week", "surf-and-stay"].map((slug) => programBySlug(slug)!);
 const looks: readonly { value: PhotoName; label: string }[] = [
-  { value: "gift-board", label: "Board" },
+  { value: "break-rock-island", label: "Wave" },
   { value: "break-daku", label: "Island" },
   { value: "coconut", label: "Coconut" },
 ];
@@ -21,7 +21,7 @@ const empty: Values = { to: "", from: "", message: "" };
 
 export function GiftCardsPage() {
   const [gift, setGift] = useState(gifts[1].slug);
-  const [look, setLook] = useState<PhotoName>("gift-board");
+  const [look, setLook] = useState<PhotoName>("break-rock-island");
   const [values, setValues] = useState(empty);
   const [errors, setErrors] = useState<Errors<Values>>({});
   const [done, setDone] = useState(false);
@@ -47,7 +47,7 @@ export function GiftCardsPage() {
           <div className="lg:sticky lg:top-28 lg:self-start">
             <div className="overflow-hidden rounded-photo bg-white shadow-[0_16px_40px_rgb(5_33_56/.1)]">
               <div className="relative aspect-[16/9] bg-mist">
-                <Photo name={look} alt="" sizes="(width >= 1024px) 640px, 92vw" className={look === "gift-board" ? "object-[50%_42%]" : ""} />
+                <Photo name={look} alt="" sizes="(width >= 1024px) 640px, 92vw" />
               </div>
               <div className="flex flex-col gap-5 p-6 md:p-8">
                 <div className="flex items-start justify-between gap-4">

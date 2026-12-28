@@ -18,7 +18,7 @@ export function BreaksPage() {
       <PageHead label="Breaks" title="Nine surf breaks around General Luna." lead="Same reef, same swell, and a different wave every two hours. Move the tide and see where we would go." />
       <section aria-label="Breaks by tide" className="pt-12 pb-18 md:pb-24 lg:pt-16 lg:pb-30">
         <div className="wrap flex flex-col gap-5">
-          <div className="sticky top-3 z-20 grid gap-x-12 gap-y-1 rounded-card bg-white p-5 shadow-[0_12px_32px_rgb(5_33_56/.08)] md:grid-cols-[1fr_380px] md:items-center md:px-8 md:py-6">
+          <div className="under-header sticky z-20 grid [--gap:12px] gap-x-12 gap-y-1 rounded-card bg-white p-5 shadow-[0_12px_32px_rgb(5_33_56/.08)] md:grid-cols-[1fr_380px] md:items-center md:px-8 md:py-6">
             <div className="flex flex-col gap-1 md:gap-2">
               <label htmlFor={id} className="flex justify-between gap-4 font-semibold">
                 <span>Time of day</span>
@@ -44,14 +44,17 @@ export function BreaksPage() {
             {breaks.map((b) => {
               const works = inRange(height, b.window);
               return (
-                <li key={b.slug} className="group relative flex flex-col overflow-hidden rounded-photo bg-white">
+                <li key={b.slug} className="group relative flex flex-col overflow-hidden rounded-photo bg-white md:max-lg:last:col-span-2 md:max-lg:last:grid md:max-lg:last:grid-cols-2">
                   <div className={`relative aspect-[4/3] overflow-hidden bg-mist transition-[opacity,filter] duration-700 ${works ? "" : "opacity-45 saturate-50"}`}>
-                    <Photo name={b.photo} alt={b.alt} sizes="(width >= 1024px) 430px, (width >= 768px) 48vw, 92vw" className="transition-transform duration-700 ease-out-soft group-hover:scale-104" />
+                    <Photo name={b.photo} alt={b.alt} sizes="(width >= 1024px) 430px, (width >= 768px) 48vw, 92vw" className={`transition-transform duration-700 ease-out-soft group-hover:scale-104 ${b.crop}`} />
                   </div>
                   <div className="flex grow flex-col items-start gap-2 p-6">
                     <p className="flex flex-wrap gap-2">
                       <Chip tone="aqua">{b.level}</Chip>
-                      <Chip tone={works ? "coral" : "line"}>{works ? "Works now" : "Not at this tide"}</Chip>
+                      <Chip className="gap-1.5">
+                        <span className={`size-1.5 rounded-full ${works ? "bg-online" : "bg-pebble"}`} />
+                        {works ? "Works at this tide" : "Not at this tide"}
+                      </Chip>
                     </p>
                     <h2 className="mt-1 text-[22px] leading-[1.24] font-semibold tracking-[-0.01em]">
                       <Link to={breakPath(b)} className="transition-colors duration-300 group-hover:text-teal after:absolute after:inset-0">

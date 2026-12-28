@@ -10,8 +10,7 @@ export const SwellNote = () => (
           <div className="flex flex-col gap-5">
             <Eyebrow tone="coral">Weekly swell note</Eyebrow>
             <h2 className="t-h2-sm">
-              The next good swell
-              <br />
+              The next good swell <br className="max-sm:hidden" />
               hits on a Tuesday.
             </h2>
             <p className="max-w-[440px] text-shell">One short email every Sunday: forecast, open spots and a coach tip. No spam, ever.</p>

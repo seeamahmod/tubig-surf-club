@@ -12,6 +12,8 @@ export type SurfBreak = {
   access: string;
   photo: PhotoName;
   alt: string;
+  /** Position of the photo in low, wide frames */
+  crop: string;
   wave: string;
   bottom: string;
   tide: string;
@@ -34,6 +36,7 @@ export const breaks: readonly SurfBreak[] = [
     access: "Boardwalk, or 10 min by boat",
     photo: "break-cloud9",
     alt: "A surfer inside a turquoise barrel with a wooden viewing tower on the shore behind",
+    crop: "object-[50%_45%]",
     wave: "Right, short, fast and hollow",
     bottom: "Shallow reef",
     tide: "Mid tide. Too shallow at low water.",
@@ -56,6 +59,7 @@ export const breaks: readonly SurfBreak[] = [
     access: "15 min by boat",
     photo: "break-jacking",
     alt: "Four beginners ride the same small wave on soft boards",
+    crop: "object-[50%_35%]",
     wave: "Soft and crumbly, mostly a right",
     bottom: "Reef, with more water over it from mid tide",
     tide: "From about an hour after low, up to high",
@@ -77,6 +81,7 @@ export const breaks: readonly SurfBreak[] = [
     access: "12 min by boat",
     photo: "strip-spray",
     alt: "A surfer throws spray off the top of a blue wave",
+    crop: "object-[50%_16%]",
     wave: "Right, steep and fast",
     bottom: "Reef",
     tide: "Mid to high",
@@ -98,6 +103,7 @@ export const breaks: readonly SurfBreak[] = [
     access: "15 min by boat",
     photo: "break-stimpys",
     alt: "An empty turquoise wave starts to break in clear light",
+    crop: "object-center",
     wave: "Left, walled, hollow when it is bigger",
     bottom: "Reef with rocks near the channel",
     tide: "We go from mid to high. Some locals like it lower.",
@@ -119,6 +125,7 @@ export const breaks: readonly SurfBreak[] = [
     access: "45 min by van",
     photo: "break-pacifico",
     alt: "A lone surfer on a red board drops down a large turquoise wave",
+    crop: "object-[50%_72%]",
     wave: "A long left on the reef, softer peaks along the bay",
     bottom: "Reef, with sandy patches along the beach",
     tide: "Low to mid for the beach, mid for the reef",
@@ -140,6 +147,7 @@ export const breaks: readonly SurfBreak[] = [
     access: "20 min by boat",
     photo: "break-rock-island",
     alt: "A clear green wave peels across an empty sea",
+    crop: "object-center",
     wave: "Right, fast and often hollow",
     bottom: "Reef",
     tide: "Mid tide",
@@ -161,6 +169,7 @@ export const breaks: readonly SurfBreak[] = [
     access: "30 min by boat",
     photo: "break-daku",
     alt: "Palm trees on a white sand point with very clear shallow water in front",
+    crop: "object-center",
     wave: "Right, soft and slow",
     bottom: "Deeper reef, offshore",
     tide: "Works on most of the tide",
@@ -182,6 +191,7 @@ export const breaks: readonly SurfBreak[] = [
     access: "10 min by boat",
     photo: "break-cemetery",
     alt: "Palm trees, white sand and rocks along a clear reef shore",
+    crop: "object-[50%_45%]",
     wave: "Peaks, with a left when it lines up",
     bottom: "Outer reef",
     tide: "Mid to high",
@@ -203,6 +213,7 @@ export const breaks: readonly SurfBreak[] = [
     access: "10 min by boat",
     photo: "break-tuason",
     alt: "A surfer races along a steep dark blue wave",
+    crop: "object-center",
     wave: "Left, steep, often closes out",
     bottom: "Shallow reef and sharp rock",
     tide: "Mid to high, never low",

@@ -42,7 +42,7 @@
 }
 
 /* Type scale from the design, fluid below the desktop layout. */
-@utility t-page { font-weight: 500; font-size: clamp(2.75rem, 1.4rem + 5.4vw, 6rem); line-height: 1.02; letter-spacing: -0.055em; }
+@utility t-page { text-wrap: balance; font-weight: 500; font-size: clamp(2.75rem, 1.4rem + 5.4vw, 6rem); line-height: 1.02; letter-spacing: -0.055em; }
 @utility t-h2 { font-weight: 500; font-size: clamp(2.25rem, 1.55rem + 2.95vw, 4rem); line-height: 1.12; letter-spacing: -0.04em; }
 @utility t-h2-sm { font-weight: 500; font-size: clamp(2.125rem, 1.6rem + 2.2vw, 3.5rem); line-height: 1.12; letter-spacing: -0.04em; }
 @utility t-statement { font-weight: 500; font-size: clamp(1.75rem, 1.35rem + 1.95vw, 3rem); line-height: 1.25; letter-spacing: -0.04em; }
@@ -72,6 +72,10 @@
   @media (width >= 768px) { padding-block: 96px; }
   @media (width >= 1024px) { padding-block: 120px; }
 }
+
+/* Sticky parts stand below the header while it shows and move up when it leaves. */
+.under-header { top: calc(76px + var(--gap, 0px)); transition: top 0.5s var(--ease-out-soft); }
+body:has(header[data-hidden]) .under-header { top: var(--gap, 0px); }
 
 /* Rows that swipe sideways on small screens. Bleeds to both screen edges, a normal row from `lg` up. */
 @utility swipe {

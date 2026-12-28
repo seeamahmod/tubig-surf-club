@@ -108,7 +108,7 @@ export function SurfReportPage() {
                           className="t-tiny absolute inset-y-0 flex items-center overflow-hidden rounded-full bg-aqua px-3 font-medium whitespace-nowrap text-teal transition-[left,right] duration-700 ease-out-soft"
                           style={{ left: percent(a), right: `calc(100% - ${percent(z)})` }}
                         >
-                          <span className={z - a < 200 ? "max-md:hidden" : ""}>{clock(a)} to {clock(z)}</span>
+                          <span className={z - a < 200 ? "max-lg:hidden" : ""}>{clock(a)} to {clock(z)}</span>
                         </span>
                       ))}
                     </div>

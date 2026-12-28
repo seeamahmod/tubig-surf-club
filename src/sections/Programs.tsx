@@ -30,7 +30,7 @@ function Row({ program: p, number, open, onToggle }: { program: Program; number:
   return (
     <li className="border-t border-navy/10">
       {/* The row you are reading stays at the top while its text scrolls past. */}
-      <h3 className={open ? "z-10 bg-foam lg:sticky lg:top-0" : undefined}>
+      <h3 className={open ? "under-header z-10 bg-foam lg:sticky" : undefined}>
         <button type="button" id={`${id}-head`} aria-expanded={open} aria-controls={id} onClick={onToggle} className="group flex w-full items-center justify-between gap-4 py-6 text-left lg:py-8">
           <span className="flex min-w-0 items-center gap-4 md:gap-10">
             <span className="w-[22px] shrink-0 leading-[1.4] font-medium text-coral">{String(number).padStart(2, "0")}</span>
@@ -82,9 +82,9 @@ function Row({ program: p, number, open, onToggle }: { program: Program; number:
                 ))}
               </p>
             </div>
-            <Link to={programPath(p)} tabIndex={-1} aria-hidden="true" data-scale className="relative aspect-[560/360] overflow-hidden rounded-card bg-mist">
-              <Photo name={p.photo} alt="" sizes="(width >= 1024px) 560px, 92vw" className={p.slug === "wahine-week" ? "object-[50%_12%]" : p.slug === "cloud-9-barrel-clinic" ? "object-[50%_45%]" : ""} />
-            </Link>
+            <div data-scale className="relative aspect-[560/360] overflow-hidden rounded-card bg-mist">
+              <Photo name={p.photo} alt={p.alt} sizes="(width >= 1024px) 560px, 92vw" className={{ "reef-progression": "object-[50%_12%]", "wahine-week": "object-[50%_12%]", "cloud-9-barrel-clinic": "object-[50%_45%]" }[p.slug] ?? ""} />
+            </div>
           </div>
         </div>
       </div>
