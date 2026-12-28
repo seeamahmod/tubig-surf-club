@@ -45,9 +45,9 @@
 @utility t-page { font-weight: 500; font-size: clamp(2.75rem, 1.4rem + 5.4vw, 6rem); line-height: 1.02; letter-spacing: -0.055em; }
 @utility t-h2 { font-weight: 500; font-size: clamp(2.25rem, 1.55rem + 2.95vw, 4rem); line-height: 1.12; letter-spacing: -0.04em; }
 @utility t-h2-sm { font-weight: 500; font-size: clamp(2.125rem, 1.6rem + 2.2vw, 3.5rem); line-height: 1.12; letter-spacing: -0.04em; }
-@utility t-statement { font-weight: 500; font-size: clamp(1.75rem, 1.35rem + 1.75vw, 3rem); line-height: 1.25; letter-spacing: -0.032em; }
-@utility t-quote { font-weight: 500; font-size: clamp(1.625rem, 1.3rem + 1.55vw, 2.75rem); line-height: 1.25; letter-spacing: -0.032em; }
-@utility t-row { font-weight: 500; font-size: clamp(1.5rem, 1.2rem + 1.35vw, 2.5rem); line-height: 1.125; letter-spacing: -0.034em; }
+@utility t-statement { font-weight: 500; font-size: clamp(1.75rem, 1.35rem + 1.95vw, 3rem); line-height: 1.25; letter-spacing: -0.04em; }
+@utility t-quote { font-weight: 500; font-size: clamp(1.625rem, 1.3rem + 1.71vw, 2.75rem); line-height: 1.25; letter-spacing: -0.04em; }
+@utility t-row { font-weight: 500; font-size: clamp(1.5rem, 1.2rem + 1.53vw, 2.5rem); line-height: 1.125; letter-spacing: -0.04em; }
 @utility t-number { font-weight: 600; font-size: 32px; line-height: 1.12; letter-spacing: -0.03em; }
 @utility t-h4 { font-weight: 600; font-size: 24px; line-height: 1.24; letter-spacing: -0.03em; }
 @utility t-h5 { font-weight: 600; font-size: 18px; line-height: 1.2; letter-spacing: -0.01em; }
